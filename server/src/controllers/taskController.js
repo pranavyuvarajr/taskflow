@@ -9,15 +9,29 @@ function assertValidId(id) {
   if (!mongoose.isValidObjectId(id)) throw new HttpError(400, 'Invalid task id');
 }
 
-// GET /api/tasks?status=&priority=&q=
+function positiveInteger(value, fallback) {
+  if (typeof value !== 'string' && typeof value !== 'number') return fallback;
+  if (!/^\d+$/.test(String(value))) return fallback;
+  const parsed = Number(value);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+// GET /api/tasks?status=&priority=&q=&page=&limit=
 exports.listTasks = async (req, res) => {
   const { status, priority, q } = req.query;
+  const page = positiveInteger(req.query.page, 1);
+  const limit = positiveInteger(req.query.limit, 10);
+  const rawSkip = (page - 1) * limit;
+  const skip = Number.isSafeInteger(rawSkip) ? rawSkip : 0;
   const filter = {};
   if (status) filter.status = status;
   if (priority) filter.priority = priority;
   if (q) filter.title = { $regex: q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), $options: 'i' };
-  const tasks = await Task.find(filter).sort({ createdAt: -1 });
-  res.json(tasks);
+  const [tasks, total] = await Promise.all([
+    Task.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
+    Task.countDocuments(filter),
+  ]);
+  res.json({ tasks, total, page, limit });
 };
 
 // GET /api/tasks/stats

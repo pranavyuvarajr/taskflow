@@ -16,7 +16,7 @@ export default function App() {
     try {
       setError('');
       const [t, s] = await Promise.all([api.getTasks(filters), api.getStats()]);
-      setTasks(t);
+      setTasks(Array.isArray(t) ? t : (t.tasks || []));
       setStats(s);
     } catch (e) {
       setError(e.message);
