@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f7; color: #222; }
+.container { max-width: 760px; margin: 0 auto; padding: 24px 16px; }
+h1 { margin-bottom: 8px; }
+.stats { display: flex; gap: 16px; margin-bottom: 16px; color: #555; }
+.card { background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.form { display: flex; flex-direction: column; gap: 10px; }
+.form h2 { margin: 0; font-size: 1.1rem; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.filters { margin-bottom: 12px; }
+input, select, textarea, button { font: inherit; padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+input, textarea { flex: 1; min-width: 0; }
+button { background: #3b5bdb; color: #fff; border: none; cursor: pointer; }
+button.secondary { background: #e9ecef; color: #222; }
+button.danger { background: #e03131; }
+.error { background: #ffe3e3; color: #a61e1e; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; }
+.empty { color: #777; text-align: center; }
+.task-list { list-style: none; padding: 0; margin: 0; }
+.task { display: flex; justify-content: space-between; gap: 12px; border-left: 4px solid #adb5bd; }
+.task.in-progress { border-left-color: #f59f00; }
+.task.done { border-left-color: #2f9e44; opacity: .75; }
+.task.done h3 { text-decoration: line-through; }
+.task h3 { margin: 0 0 4px; }
+.task p { margin: 0 0 8px; color: #555; }
+.task-actions { display: flex; flex-direction: column; gap: 6px; }
+.meta { display: flex; gap: 10px; font-size: .85rem; color: #666; align-items: center; }
+.badge { padding: 2px 8px; border-radius: 10px; color: #fff; background: #868e96; text-transform: capitalize; }
+.badge.high { background: #e03131; } .badge.medium { background: #f59f00; } .badge.low { background: #2f9e44; }
+.overdue { color: #e03131; font-weight: 600; }
