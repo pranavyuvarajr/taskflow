@@ -20,7 +20,7 @@ function positiveInteger(value, fallback) {
 exports.listTasks = async (req, res) => {
   const { status, priority, q } = req.query;
   const page = positiveInteger(req.query.page, 1);
-  const limit = positiveInteger(req.query.limit, 10);
+  const limit = Math.min(positiveInteger(req.query.limit, 10), 50);
   const rawSkip = (page - 1) * limit;
   const skip = Number.isSafeInteger(rawSkip) ? rawSkip : 0;
   const filter = {};
